@@ -5,6 +5,7 @@ import com.getinfo.contratos.service.EmpresaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -28,12 +29,12 @@ public class EmpresaController {
     }
 
     @PostMapping
-    public Empresa criar(@RequestBody Empresa empresa) {
+    public Empresa criar(@Valid @RequestBody Empresa empresa) {
         return empresaService.salvar(empresa);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Empresa> atualizar(@PathVariable Long id, @RequestBody Empresa empresa) {
+    public ResponseEntity<Empresa> atualizar(@PathVariable Long id, @Valid @RequestBody Empresa empresa) {
         if (!empresaService.buscarPorId(id).isPresent()) {
             return ResponseEntity.notFound().build();
         }
